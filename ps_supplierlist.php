@@ -117,6 +117,7 @@ class Ps_Supplierlist extends Module implements WidgetInterface
         if (Tools::isSubmit('submitBlockSuppliers')) {
             $type = Tools::getValue('SUPPLIER_DISPLAY_TYPE');
             $text_nb = Tools::getValue('SUPPLIER_DISPLAY_TEXT_NB');
+            $errors = [];
 
             if (!Validate::isUnsignedInt($text_nb)) {
                 $errors[] = $this->trans(
@@ -136,7 +137,7 @@ class Ps_Supplierlist extends Module implements WidgetInterface
                 $this->_clearCache('*');
             }
 
-            if (isset($errors) && sizeof($errors)) {
+            if (!empty($errors)) {
                 $output .= $this->displayError(implode('<br />', $errors));
             } else {
                 $output .= $this->displayConfirmation($this->trans('The settings have been updated.', [], 'Admin.Notifications.Success'));
